@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shedly · Join the beta</title>
+<meta name="description" content="Shedly is a social practice log for musicians. See your friends show up and practice, every day. Join the beta.">
+<meta name="theme-color" content="#F1E6CF">
+<meta property="og:title" content="Shedly · Join the beta">
+<meta property="og:description" content="Practice together. See your friends show up, every day.">
+<meta property="og:image" content="https://tlm8848-ux.github.io/shedly-web/icon-512.png">
+<link rel="icon" href="/shedly-web/favicon.ico">
+<link rel="apple-touch-icon" href="/shedly-web/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+<style>
+  :root { --paper:#F1E6CF; --card:#FBF6EA; --ink:#2A2018; --muted:#6E604E; --accent:#8B2E2E; --line:#D9C9A8; }
+  @media (prefers-color-scheme: dark) { :root { --paper:#17120D; --card:#221B14; --ink:#F1E6CF; --muted:#BDAE95; --accent:#D9776B; --line:#3B3026; } }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; background: var(--paper); color: var(--ink); font-family: 'EB Garamond', Georgia, serif; }
+  body {
+    background-image: repeating-linear-gradient(to bottom, transparent 0 15px, var(--line) 15px 16px, transparent 16px 24px, var(--line) 24px 25px, transparent 25px 33px, var(--line) 33px 34px, transparent 34px 42px, var(--line) 42px 43px, transparent 43px 51px, var(--line) 51px 52px, transparent 52px 110px);
+    background-attachment: fixed;
+  }
+  main { max-width: 480px; margin: 0 auto; padding: max(48px, env(safe-area-inset-top)) 20px 40px; display: flex; flex-direction: column; gap: 22px; }
+  .brand { text-align: center; }
+  .logo { width: 72px; height: 72px; border-radius: 18px; background: var(--accent); display: inline-flex; align-items: center; justify-content: center; }
+  h1 { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-weight: 700; font-size: 52px; margin: 8px 0 0; }
+  .tag { font-size: 20px; margin: 4px 0 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 22px 20px; box-shadow: 0 6px 18px rgba(0,0,0,.08); }
+  .card p { margin: 0 0 12px; font-size: 18px; line-height: 1.4; }
+  ul { margin: 0 0 4px; padding-left: 20px; font-size: 17px; line-height: 1.45; }
+  label { display: block; font-weight: 600; font-size: 16px; margin: 14px 0 6px; }
+  input[type=email], input[type=text] { width: 100%; font: inherit; font-size: 18px; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+  input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .check { display: flex; gap: 10px; align-items: flex-start; margin-top: 16px; font-size: 16px; line-height: 1.35; }
+  .check input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--accent); flex: none; }
+  button { margin-top: 18px; width: 100%; font: inherit; font-weight: 600; font-size: 19px; color: #FBF6EA; background: var(--accent); border: 0; border-radius: 999px; padding: 14px; cursor: pointer; }
+  button:disabled { opacity: .6; }
+  .msg { margin-top: 12px; font-size: 16px; min-height: 1.2em; }
+  .err { color: #B3261E; }
+  .count { text-align: center; color: var(--muted); font-size: 17px; }
+  .done h2 { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 28px; margin: 0 0 8px; }
+  .small { color: var(--muted); font-size: 14px; line-height: 1.4; }
+  a { color: var(--accent); }
+  footer { text-align: center; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">
+    <div class="logo" aria-hidden="true">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="#FBF6EA"><path d="M9 17.5a3 3 0 1 1-2-2.83V5.6l11-2.1v11.9a3 3 0 1 1-2-2.83V8.2l-7 1.34z"/></svg>
+    </div>
+    <h1>Shedly</h1>
+    <p class="tag">Practice together. See your friends show up, every day.</p>
+  </div>
+
+  <section class="card" id="form-card">
+    <p>Shedly is a social practice log for musicians. Log your practice, cheer on your friends, and keep your streak going.</p>
+    <ul>
+      <li>A practice timer, tuner and metronome</li>
+      <li>Kudos, comments and short clips from friends</li>
+      <li>Clubs, bands, challenges and leaderboards</li>
+    </ul>
+    <form id="f" novalidate>
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" maxlength="254" required>
+      <label for="instrument">Your instrument (optional)</label>
+      <input id="instrument" name="instrument" type="text" placeholder="Guitar, piano, sax…" maxlength="40" autocomplete="off">
+      <div class="check">
+        <input id="age" type="checkbox">
+        <label for="age" style="margin:0;font-weight:400">I'm 13 or older, and I agree that Shedly can email me about the beta. See the <a href="/shedly-web/privacy">Privacy Policy</a>.</label>
+      </div>
+      <button id="go" type="submit">Join the beta</button>
+      <div id="msg" class="msg" role="status" aria-live="polite"></div>
+    </form>
+  </section>
+
+  <section class="card done" id="done-card" hidden>
+    <h2>You're on the list!</h2>
+    <p>We'll email you when your spot in the Shedly beta opens. In the meantime, keep practicing.</p>
+    <p class="small">Changed your mind? Email us and we'll take you off the list.</p>
+  </section>
+
+  <p class="count" id="count"></p>
+  <footer>© 2026 Shedly. All rights reserved. · <a href="/shedly-web/privacy">Privacy</a> · <a href="/shedly-web/terms">Terms</a></footer>
+</main>
+<script>
+(() => {
+  const URL_ = 'https://wtolyflsvzwfnkyewgui.supabase.co/rest/v1/rpc/';
+  const KEY = 'sb_publishable_lRk62_epctRlR-AHKOMnUw_bRY4jgkT';
+  const call = (fn, body) => fetch(URL_ + fn, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) });
+  const $ = (id) => document.getElementById(id);
+  const showCount = async () => {
+    try {
+      const r = await call('waitlist_count');
+      if (!r.ok) return;
+      const n = await r.json();
+      if (n >= 5) $('count').textContent = `${n.toLocaleString()} musicians are already waiting.`;
+    } catch {}
+  };
+  showCount();
+  const source = (new URLSearchParams(location.search).get('from') || '').slice(0, 40) || null;
+  $('f').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const msg = $('msg');
+    msg.className = 'msg err';
+    const email = $('email').value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/.test(email)) { msg.textContent = "That email doesn't look right."; return; }
+    if (!$('age').checked) { msg.textContent = 'Please confirm you are 13 or older.'; return; }
+    $('go').disabled = true;
+    msg.className = 'msg';
+    msg.textContent = 'One moment…';
+    try {
+      const r = await call('join_waitlist', { p_email: email, p_instrument: $('instrument').value.trim() || null, p_over_13: true, p_source: source });
+      if (!r.ok) {
+        let m = "Something went wrong. Please try again.";
+        try { const j = await r.json(); if (j && j.message) m = j.message; } catch {}
+        throw new Error(m);
+      }
+      $('form-card').hidden = true;
+      $('done-card').hidden = false;
+      showCount();
+    } catch (err) {
+      msg.className = 'msg err';
+      msg.textContent = err.message || "Couldn't reach Shedly. Check your connection and try again.";
+      $('go').disabled = false;
+    }
+  });
+})();
+</script>
+</body>
+</html>

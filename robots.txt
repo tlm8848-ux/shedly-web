@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /shedly-web/
+Allow: /shedly-web/waitlist/
