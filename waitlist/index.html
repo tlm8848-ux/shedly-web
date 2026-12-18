@@ -38,6 +38,8 @@
   .check input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--accent); flex: none; }
   button { margin-top: 18px; width: 100%; font: inherit; font-weight: 600; font-size: 19px; color: #FBF6EA; background: var(--accent); border: 0; border-radius: 999px; padding: 14px; cursor: pointer; }
   button:disabled { opacity: .6; }
+  .demo h2 { margin-top: 0; }
+  .demo-btn { display: block; margin-top: 14px; text-align: center; font-weight: 600; font-size: 19px; color: var(--accent); border: 2px solid var(--accent); border-radius: 999px; padding: 12px; text-decoration: none; }
   .msg { margin-top: 12px; font-size: 16px; min-height: 1.2em; }
   .err { color: #B3261E; }
   .count { text-align: center; color: var(--muted); font-size: 17px; }
@@ -82,6 +84,12 @@
     <h2>You're on the list!</h2>
     <p>We'll email you when your spot in the Shedly beta opens. In the meantime, keep practicing.</p>
     <p class="small">Changed your mind? Email us and we'll take you off the list.</p>
+  </section>
+
+  <section class="card demo">
+    <h2>Want a look first?</h2>
+    <p>Open the demo: it's the real app filled with sample musicians. No account needed, and nothing you do there is shared.</p>
+    <a class="demo-btn" href="/shedly-web/?preview=1">Try the demo</a>
   </section>
 
   <p class="count" id="count"></p>
