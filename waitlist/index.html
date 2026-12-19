@@ -25,7 +25,7 @@
   }
   main { max-width: 480px; margin: 0 auto; padding: max(48px, env(safe-area-inset-top)) 20px 40px; display: flex; flex-direction: column; gap: 22px; }
   .brand { text-align: center; }
-  .logo { width: 72px; height: 72px; border-radius: 18px; background: var(--accent); display: inline-flex; align-items: center; justify-content: center; }
+  .logo { width: 80px; height: 80px; border-radius: 18px; display: inline-block; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
   h1 { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-weight: 700; font-size: 52px; margin: 8px 0 0; }
   .tag { font-size: 20px; margin: 4px 0 0; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 22px 20px; box-shadow: 0 6px 18px rgba(0,0,0,.08); }
@@ -52,9 +52,7 @@
 <body>
 <main>
   <div class="brand">
-    <div class="logo" aria-hidden="true">
-      <svg width="40" height="40" viewBox="0 0 24 24" fill="#FBF6EA"><path d="M9 17.5a3 3 0 1 1-2-2.83V5.6l11-2.1v11.9a3 3 0 1 1-2-2.83V8.2l-7 1.34z"/></svg>
-    </div>
+    <img class="logo" src="/shedly-web/icon-512.png" alt="" aria-hidden="true">
     <h1>Shedly</h1>
     <p class="tag">Practice together. See your friends show up, every day.</p>
   </div>
