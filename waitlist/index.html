@@ -4,95 +4,179 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Shedly · Join the beta</title>
-<meta name="description" content="Shedly is a social practice log for musicians. See your friends show up and practice, every day. Join the beta.">
-<meta name="theme-color" content="#F1E6CF">
-<meta property="og:title" content="Shedly · Join the beta">
-<meta property="og:description" content="Your practice, shared. Track your minutes, cheer each other on.">
-<meta property="og:image" content="https://tlm8848-ux.github.io/shedly-web/icon-512.png">
+<meta name="description" content="Shedly is a practice log for musicians that your friends can see. Join the beta.">
+<meta name="theme-color" content="#0F4C5C">
 <link rel="icon" href="/shedly-web/favicon.ico">
 <link rel="apple-touch-icon" href="/shedly-web/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=Rubik:wght@400;500;700&family=Permanent+Marker&display=swap" rel="stylesheet">
 <style>
-  :root { --paper:#F1E6CF; --card:#FBF6EA; --ink:#2A2018; --muted:#6E604E; --accent:#8B2E2E; --line:#D9C9A8; }
-  @media (prefers-color-scheme: dark) { :root { --paper:#17120D; --card:#221B14; --ink:#F1E6CF; --muted:#BDAE95; --accent:#D9776B; --line:#3B3026; } }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; min-height: 100%; background: var(--paper); color: var(--ink); font-family: 'EB Garamond', Georgia, serif; }
-  body {
-    background-image: repeating-linear-gradient(to bottom, transparent 0 15px, var(--line) 15px 16px, transparent 16px 24px, var(--line) 24px 25px, transparent 25px 33px, var(--line) 33px 34px, transparent 34px 42px, var(--line) 42px 43px, transparent 43px 51px, var(--line) 51px 52px, transparent 52px 110px);
-    background-attachment: fixed;
-  }
-  main { max-width: 480px; margin: 0 auto; padding: max(48px, env(safe-area-inset-top)) 20px 40px; display: flex; flex-direction: column; gap: 22px; }
-  .brand { text-align: center; }
-  .logo { width: 80px; height: 80px; border-radius: 18px; display: inline-block; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
-  h1 { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-weight: 700; font-size: 52px; margin: 8px 0 0; }
-  .tag { font-size: 20px; margin: 4px 0 0; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 22px 20px; box-shadow: 0 6px 18px rgba(0,0,0,.08); }
-  .card p { margin: 0 0 12px; font-size: 18px; line-height: 1.4; }
-  ul { margin: 0 0 4px; padding-left: 20px; font-size: 17px; line-height: 1.45; }
-  label { display: block; font-weight: 600; font-size: 16px; margin: 14px 0 6px; }
-  input[type=email], input[type=text] { width: 100%; font: inherit; font-size: 18px; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
-  input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-  .check { display: flex; gap: 10px; align-items: flex-start; margin-top: 16px; font-size: 16px; line-height: 1.35; }
-  .check input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--accent); flex: none; }
-  button { margin-top: 18px; width: 100%; font: inherit; font-weight: 600; font-size: 19px; color: #FBF6EA; background: var(--accent); border: 0; border-radius: 999px; padding: 14px; cursor: pointer; }
-  button:disabled { opacity: .6; }
-  .demo h2 { margin-top: 0; }
-  .demo-btn { display: block; margin-top: 14px; text-align: center; font-weight: 600; font-size: 19px; color: var(--accent); border: 2px solid var(--accent); border-radius: 999px; padding: 12px; text-decoration: none; }
-  .msg { margin-top: 12px; font-size: 16px; min-height: 1.2em; }
-  .err { color: #B3261E; }
-  .count { text-align: center; color: var(--muted); font-size: 17px; }
-  .done h2 { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 28px; margin: 0 0 8px; }
-  .small { color: var(--muted); font-size: 14px; line-height: 1.4; }
-  a { color: var(--accent); }
-  footer { text-align: center; color: var(--muted); font-size: 13px; }
+:root{--teal:#0F4C5C;--deep:#0a3742;--orange:#E36414;--amber:#FB8B24;--red:#9A031E;--plum:#5F0F40;--paper:#f4f1ea;--ink:#1b1b1b;--soft:#d6e7ea}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--teal);color:#fff;font:17px/1.55 Rubik,Arial,sans-serif;overflow-x:clip}
+a{color:var(--amber)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left));padding-right:max(5vw,16px,env(safe-area-inset-right))}
+.wrap{max-width:1152px;margin:0 auto}
+.pad.wrap{box-sizing:content-box}
+.mono{font-family:'Rubik Mono One',sans-serif;font-weight:400}
+.marker{font-family:'Permanent Marker',cursive}
+nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;padding-top:max(20px,env(safe-area-inset-top));padding-bottom:20px}
+nav .logo{font-size:22px;color:var(--amber);text-decoration:none}
+nav .links{display:flex;flex-wrap:wrap;gap:20px;align-items:center;font-weight:500}
+nav .links a{color:#fff;text-decoration:none}
+.btn{display:inline-block;font:inherit;font-weight:700;border:0;border-radius:10px;padding:14px 22px;cursor:pointer;text-decoration:none;text-align:center}
+.btn.orange{background:var(--orange);color:#fff}
+.btn.amber{background:var(--amber);color:var(--teal)}
+.btn.teal{background:var(--teal);color:#fff}
+.hero{display:flex;flex-wrap:wrap;gap:56px;align-items:center;padding-top:clamp(24px,5vw,64px);padding-bottom:clamp(56px,7vw,96px)}
+.hero>div{flex:1 1 400px}
+h1{font-size:clamp(30px,4.4vw,54px);line-height:1.1;margin:0 0 20px}
+.lede{font-size:19px;color:var(--soft);margin:0 0 26px;max-width:520px}
+form{max-width:520px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.row input{flex:1 1 220px}.row button{flex:1 0 160px}
+input[type=email],input[type=text]{font:inherit;font-size:17px;padding:14px 16px;border:0;border-radius:10px;color:var(--ink);background:#fff;width:100%}
+.more{margin-top:10px}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:15px;color:var(--soft);line-height:1.4}
+.check input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--orange);flex:none}
+.msg{min-height:1.4em;margin-top:10px;font-size:15px}
+.err{color:#ffb3a1}
+.done{background:var(--paper);color:var(--ink);border-radius:12px;padding:22px 22px 18px;max-width:520px}
+.done h2{font-size:22px;margin:0 0 6px}
+.count{color:var(--soft);font-size:15px;margin-top:12px}
+.tape-area{display:flex;justify-content:center}
+.tape-box{width:100%;max-width:540px;transform:rotate(-3deg)}
+.cassette{background:var(--ink);border-radius:22px;padding:20px;box-shadow:0 26px 0 -10px var(--deep)}
+.label{background:var(--paper);border-radius:10px;overflow:hidden}
+.stripes{display:flex;height:16px}.stripes i{flex:1}
+.label-top{padding:12px 18px 8px;color:var(--ink);display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.window{margin:0 18px 16px;background:#2a2a2a;border-radius:40px;height:92px;display:flex;align-items:center;justify-content:space-around;padding:0 22px}
+.reel{width:62px;height:62px;border-radius:50%;background:var(--paper);border:10px solid #5a3a22;flex:none}
+.reel.full{border-width:21px}
+.reel.spin{animation:spin 2.4s linear infinite}
+.tapemid{flex:0 1 110px;height:38px;background:#6b4a2f;border-radius:6px;margin:0 12px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.reel.spin{animation:none}}
+.card{background:var(--paper);color:var(--ink);margin:18px 14px 0;padding:14px 18px;border-radius:6px;transform:rotate(2deg)}
+.track{display:flex;gap:12px;align-items:baseline;padding:6px 0;border-bottom:1px dashed #b8ab95;font-size:16px}
+.track .n{color:var(--orange);width:20px;flex:none;font-size:18px}
+.track .t{flex:1 1 auto}
+.track .m{color:#5a4a36;flex:none;font-size:15px}
+.note{font-size:13px;color:#5a4a36;margin-top:8px}
+.light{background:var(--paper);color:var(--ink);padding-top:clamp(48px,6vw,88px);padding-bottom:clamp(48px,6vw,88px)}
+.light h2{font-size:clamp(24px,3vw,36px);line-height:1.15;margin:0 0 32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:22px}
+.feat{background:#fff;border:2px solid var(--ink);border-radius:14px;overflow:hidden}
+.feat i{display:block;height:12px}
+.feat div{padding:18px 20px 22px}
+.feat h3{font-size:20px;margin:0 0 6px}
+.feat p{margin:0;color:#3d3a35}
+.notes{margin-top:44px;display:flex;flex-wrap:wrap;gap:2px;background:var(--ink);border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+.notes div{background:#fff;padding:14px 16px;flex:1 1 150px}
+.notes b{display:block;font-family:'Permanent Marker',cursive;font-weight:400;font-size:22px;color:var(--orange)}
+.demo{background:var(--orange);padding-top:clamp(44px,6vw,76px);padding-bottom:clamp(44px,6vw,76px)}
+.demo .wrap{display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:space-between}
+.demo h2{font-size:clamp(22px,2.8vw,32px);line-height:1.15;margin:0 0 8px}
+.demo p{margin:0;font-size:18px}
+footer{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;padding-top:26px;padding-bottom:max(26px,env(safe-area-inset-bottom));font-size:15px;color:var(--soft)}
+footer span:last-child{display:flex;flex-wrap:wrap;gap:18px}
+.sr{position:absolute;left:-9999px}
 </style>
 </head>
 <body>
-<main>
-  <div class="brand">
-    <img class="logo" src="/shedly-web/icon-512.png" alt="" aria-hidden="true">
-    <h1>Shedly</h1>
-    <p class="tag">Your practice, shared. Track your minutes, cheer each other on.</p>
+<nav class="pad wrap">
+  <a class="logo mono" href="/shedly-web/waitlist/">shedly</a>
+  <div class="links">
+    <a href="#how">How it works</a>
+    <a href="/shedly-web/?preview=1">Demo</a>
+    <a class="btn amber" href="#join" style="padding:11px 18px">Join the beta</a>
   </div>
+</nav>
 
-  <section class="card" id="form-card">
-    <p>Shedly is a social practice log for musicians. Log your practice, cheer on your friends, and keep your streak going.</p>
-    <ul>
-      <li>A practice timer, tuner and metronome</li>
-      <li>Kudos, comments and short clips from friends</li>
-      <li>Clubs, bands, challenges and leaderboards</li>
-    </ul>
-    <form id="f" novalidate>
-      <label for="email">Email</label>
-      <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" maxlength="254" required>
-      <label for="instrument">Your instrument (optional)</label>
-      <input id="instrument" name="instrument" type="text" placeholder="Guitar, piano, sax…" maxlength="40" autocomplete="off">
+<section class="hero pad wrap">
+  <div>
+    <h1 class="mono">Every week of practice is a tape worth keeping.</h1>
+    <p class="lede">Shedly logs each session you play and shares it with your friends. They cheer you on, you cheer them on, and the weeks stack up like a shelf of mixtapes.</p>
+    <form id="join" novalidate>
+      <div class="row">
+        <label class="sr" for="email">Email</label>
+        <input id="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" maxlength="254" required>
+        <button id="go" class="btn orange" type="submit">Join the beta</button>
+      </div>
+      <div class="more">
+        <label class="sr" for="instrument">Your instrument (optional)</label>
+        <input id="instrument" type="text" placeholder="Your instrument (optional)" maxlength="40" autocomplete="off">
+      </div>
       <div class="check">
         <input id="age" type="checkbox">
-        <label for="age" style="margin:0;font-weight:400">I'm 13 or older, and I agree that Shedly can email me about the beta. See the <a href="/shedly-web/privacy">Privacy Policy</a>.</label>
+        <label for="age">I'm 13 or older, and Shedly can email me about the beta. See the <a href="/shedly-web/privacy">Privacy Policy</a>.</label>
       </div>
-      <button id="go" type="submit">Join the beta</button>
       <div id="msg" class="msg" role="status" aria-live="polite"></div>
     </form>
-  </section>
+    <div id="done" class="done" hidden>
+      <h2 class="marker">You're on the tape!</h2>
+      <p style="margin:0">We'll email you when your spot in the beta opens. Until then, keep practicing.</p>
+    </div>
+    <p class="count" id="count"></p>
+  </div>
 
-  <section class="card done" id="done-card" hidden>
-    <h2>You're on the list!</h2>
-    <p>We'll email you when your spot in the Shedly beta opens. In the meantime, keep practicing.</p>
-    <p class="small">Changed your mind? Email us and we'll take you off the list.</p>
-  </section>
+  <div class="tape-area" aria-hidden="true">
+    <div class="tape-box">
+      <div class="cassette">
+        <div class="label">
+          <div class="stripes"><i style="background:var(--orange)"></i><i style="background:var(--amber)"></i><i style="background:var(--red)"></i><i style="background:var(--plum)"></i></div>
+          <div class="label-top"><span class="marker" style="font-size:24px">Dec 14 to 20</span><span class="marker" style="font-size:19px;color:var(--red)">Side A, 4 h 25 m</span></div>
+          <div class="window"><div class="reel spin"></div><div class="tapemid"></div><div class="reel full spin"></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="track"><span class="n marker">1</span><span class="t"><b>Maya R.</b> Chopin nocturne, slow hands</span><span class="m">80 min</span></div>
+        <div class="track"><span class="n marker">2</span><span class="t"><b>Dev K.</b> blues scales on alto</span><span class="m">45 min</span></div>
+        <div class="track"><span class="n marker">3</span><span class="t"><b>You</b> Autumn Leaves, comping</span><span class="m">30 min</span></div>
+        <div class="track"><span class="n marker">4</span><span class="t"><b>Ana S.</b> Bach partita, practicing now</span><span class="m">live</span></div>
+        <div class="note">Sample musicians</div>
+      </div>
+    </div>
+  </div>
+</section>
 
-  <section class="card demo">
-    <h2>Want a look first?</h2>
-    <p>Open the demo: it's the real app filled with sample musicians. No account needed, and nothing you do there is shared.</p>
-    <a class="demo-btn" href="/shedly-web/?preview=1">Try the demo</a>
-  </section>
+<section id="how" class="light pad">
+  <div class="wrap">
+    <h2 class="mono">Press record, press play.</h2>
+    <div class="grid">
+      <div class="feat"><i style="background:var(--orange)"></i><div><h3>Log a session</h3><p>Timer, piece, what you worked on, and a short clip if you want.</p></div></div>
+      <div class="feat"><i style="background:var(--amber)"></i><div><h3>Friends hear about it</h3><p>Kudos and comments from people who know how hard that passage is.</p></div></div>
+      <div class="feat"><i style="background:var(--red)"></i><div><h3>Clubs and challenges</h3><p>Practice with a group, start a 30 day challenge, climb the leaderboard.</p></div></div>
+      <div class="feat"><i style="background:var(--plum)"></i><div><h3>Tools built in</h3><p>Tuner, metronome and an instrument care log. Free.</p></div></div>
+    </div>
+    <div class="notes">
+      <div><b>Sixteenth</b>under 10 minutes</div>
+      <div><b>Eighth</b>10 minutes or more</div>
+      <div><b>Quarter</b>20 minutes or more</div>
+      <div><b>Half</b>40 minutes or more</div>
+      <div><b>Whole</b>75 minutes or more</div>
+    </div>
+    <p style="margin:14px 0 0;color:#3d3a35">Every day you practice earns a note. Ten minutes before school counts.</p>
+  </div>
+</section>
 
-  <p class="count" id="count"></p>
-  <footer>© 2026 Shedly. All rights reserved. · <a href="/shedly-web/privacy">Privacy</a> · <a href="/shedly-web/terms">Terms</a><br>Questions? <a href="mailto:support@shedlymusic.com">support@shedlymusic.com</a></footer>
-</main>
+<section class="demo pad">
+  <div class="wrap">
+    <div style="flex:1 1 420px">
+      <h2 class="mono">Hear it before you join.</h2>
+      <p>The demo is the real app with sample musicians. No account, and nothing you do there is shared.</p>
+    </div>
+    <a class="btn teal" href="/shedly-web/?preview=1">Open the demo</a>
+  </div>
+</section>
+
+<footer class="pad wrap">
+  <span>© 2026 Shedly Music, LLC</span>
+  <span><a href="/shedly-web/privacy">Privacy</a><a href="/shedly-web/terms">Terms</a><a href="mailto:support@shedlymusic.com">support@shedlymusic.com</a></span>
+</footer>
+
 <script>
 (() => {
   const URL_ = 'https://wtolyflsvzwfnkyewgui.supabase.co/rest/v1/rpc/';
@@ -109,7 +193,7 @@
   };
   showCount();
   const source = (new URLSearchParams(location.search).get('from') || '').slice(0, 40) || null;
-  $('f').addEventListener('submit', async (e) => {
+  $('join').addEventListener('submit', async (e) => {
     e.preventDefault();
     const msg = $('msg');
     msg.className = 'msg err';
@@ -122,12 +206,12 @@
     try {
       const r = await call('join_waitlist', { p_email: email, p_instrument: $('instrument').value.trim() || null, p_over_13: true, p_source: source });
       if (!r.ok) {
-        let m = "Something went wrong. Please try again.";
+        let m = 'Something went wrong. Please try again.';
         try { const j = await r.json(); if (j && j.message) m = j.message; } catch {}
         throw new Error(m);
       }
-      $('form-card').hidden = true;
-      $('done-card').hidden = false;
+      $('join').hidden = true;
+      $('done').hidden = false;
       showCount();
     } catch (err) {
       msg.className = 'msg err';
