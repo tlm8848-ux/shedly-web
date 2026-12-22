@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Shedly · Join the beta</title>
-<meta name="description" content="Shedly is a practice log for musicians that your friends can see. Join the beta.">
+<title>Shedly · A practice log for musicians that your friends cheer on</title>
+<meta name="description" content="Shedly is a practice log for musicians that your friends cheer on. Every day you practice earns a note. Join the waitlist.">
 <meta name="theme-color" content="#0F4C5C">
 <link rel="icon" href="/shedly-web/favicon.ico">
 <link rel="apple-touch-icon" href="/shedly-web/apple-touch-icon.png">
@@ -27,6 +27,7 @@ nav .logo{display:flex;align-items:center;gap:10px;font-size:28px;color:var(--am
 nav .logo svg{width:38px;height:38px;flex:none}
 nav .links{display:flex;flex-wrap:wrap;gap:20px;align-items:center;font-weight:700}
 nav .links a{color:#fff;text-decoration:none}
+nav .btn{white-space:nowrap}
 .btn{display:inline-block;font:inherit;font-weight:800;border:0;border-radius:14px;padding:14px 22px;cursor:pointer;text-decoration:none;text-align:center;transition:transform .08s,box-shadow .08s}
 .btn:active{transform:translateY(4px);box-shadow:none!important}
 .btn.orange{background:var(--amber);color:var(--teal);box-shadow:0 4px 0 #c96a12}
@@ -35,6 +36,7 @@ nav .links a{color:#fff;text-decoration:none}
 .hero{display:flex;flex-wrap:wrap;gap:56px;align-items:center;padding-top:clamp(24px,5vw,64px);padding-bottom:clamp(56px,7vw,96px)}
 .hero>div{flex:1 1 400px}
 h1{font-size:clamp(30px,4.4vw,54px);line-height:1.1;margin:0 0 20px}
+.what{font-size:clamp(20px,2.2vw,24px);line-height:1.3;font-weight:800;color:var(--amber);margin:-4px 0 14px;max-width:520px}
 .lede{font-size:19px;color:var(--soft);margin:0 0 26px;max-width:520px}
 form{max-width:520px}
 .row{display:flex;flex-wrap:wrap;gap:10px}
@@ -75,9 +77,17 @@ input[type=email],input[type=text]{font:inherit;font-size:17px;padding:14px 16px
 .feat div{padding:18px 20px 22px}
 .feat h3{font-size:20px;margin:0 0 6px}
 .feat p{margin:0;color:#3d3a35}
-.notes{margin-top:44px;display:flex;flex-wrap:wrap;gap:2px;background:#e2dbcb;border:2px solid #e2dbcb;border-radius:18px;overflow:hidden}
-.notes div{background:#fff;padding:14px 16px;flex:1 1 150px}
-.notes b{display:block;font-weight:900;font-size:22px;color:var(--orange)}
+.levels{background:var(--deep);padding-top:clamp(40px,5vw,64px);padding-bottom:clamp(44px,5vw,72px)}
+.levels h2{font-size:clamp(24px,3vw,36px);line-height:1.15;margin:0 0 8px}
+.levels .sub{color:var(--soft);margin:0 0 24px;max-width:560px}
+.notes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.notes div{background:var(--amber);color:var(--teal);border-radius:18px;padding:14px 10px 14px;text-align:center;box-shadow:0 5px 0 #c96a12}
+.notes svg{display:block;width:44px;height:58px;margin:0 auto 6px}
+.notes b{display:block;font-weight:900;font-size:19px;line-height:1.2}
+.notes span{display:block;font-size:14px;font-weight:700;line-height:1.3;margin-top:2px}
+.levels .cta{margin-top:30px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.levels .cta p{margin:0;color:var(--soft);font-size:15px}
+@media (max-width:640px){.notes{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.notes div{flex:0 0 calc((100% - 20px)/3);padding:12px 6px}.notes b{font-size:16px}.notes span{font-size:13px}.notes svg{width:38px;height:50px}.tape-area{display:none}.hero{padding-bottom:40px}nav .links .hide-sm{display:none}nav{flex-wrap:nowrap}nav .links{flex-wrap:nowrap;gap:14px}nav .logo{font-size:24px}nav .logo svg{width:32px;height:32px}nav .btn{padding:10px 14px!important;font-size:15px}}
 .demo{background:var(--orange);padding-top:clamp(44px,6vw,76px);padding-bottom:clamp(44px,6vw,76px)}
 .demo .wrap{display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:space-between}
 .demo h2{font-size:clamp(22px,2.8vw,32px);line-height:1.15;margin:0 0 8px}
@@ -91,21 +101,22 @@ footer span:last-child{display:flex;flex-wrap:wrap;gap:18px}
 <nav class="pad wrap">
   <a class="logo mono" href="/shedly-web/waitlist/"><svg viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#FB8B24"/><g transform="translate(-81.44 -67.44) scale(1.12)" fill="#0F4C5C"><rect x="538" y="190" width="62" height="500" rx="8"/><path d="M538 190 C 640 230, 770 300, 750 480 C 720 400, 660 360, 590 350 Z"/><circle cx="430" cy="690" r="170"/><g fill="#FB8B24"><circle cx="430" cy="690" r="46"/><circle cx="430" cy="598" r="30"/><circle cx="430" cy="598" r="30" transform="rotate(120 430 690)"/><circle cx="430" cy="598" r="30" transform="rotate(240 430 690)"/></g></g></svg>shedly</a>
   <div class="links">
-    <a href="#how">How it works</a>
+    <a class="hide-sm" href="#how">How it works</a>
     <a href="/shedly-web/?preview=1">Demo</a>
-    <a class="btn amber" href="#join" style="padding:11px 18px">Join the beta</a>
+    <a class="btn amber" href="#join" style="padding:11px 18px">Join the waitlist</a>
   </div>
 </nav>
 
 <section class="hero pad wrap">
   <div>
     <h1 class="mono">Every week of practice is a tape worth keeping.</h1>
+    <p class="what">A practice log for musicians that your friends cheer on.</p>
     <p class="lede">Shedly logs each session you play and shares it with your friends. They cheer you on, you cheer them on, and the weeks stack up like a shelf of mixtapes.</p>
     <form id="join" novalidate>
       <div class="row">
         <label class="sr" for="email">Email</label>
         <input id="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" maxlength="254" required>
-        <button id="go" class="btn orange" type="submit">Join the beta</button>
+        <button id="go" class="btn orange" type="submit">Join the waitlist</button>
       </div>
       <div class="more">
         <label class="sr" for="instrument">Your instrument (optional)</label>
@@ -113,13 +124,13 @@ footer span:last-child{display:flex;flex-wrap:wrap;gap:18px}
       </div>
       <div class="check">
         <input id="age" type="checkbox">
-        <label for="age">I'm 13 or older, and Shedly can email me about the beta. See the <a href="/shedly-web/privacy">Privacy Policy</a>.</label>
+        <label for="age">I'm 13 or older, and Shedly can email me about the app. See the <a href="/shedly-web/privacy">Privacy Policy</a>.</label>
       </div>
       <div id="msg" class="msg" role="status" aria-live="polite"></div>
     </form>
     <div id="done" class="done" hidden>
       <h2 class="marker">You're on the tape!</h2>
-      <p style="margin:0">We'll email you when your spot in the beta opens. Until then, keep practicing.</p>
+      <p style="margin:0">We'll email you when your spot opens. Until then, keep practicing.</p>
     </div>
     <p class="count" id="count"></p>
   </div>
@@ -144,6 +155,21 @@ footer span:last-child{display:flex;flex-wrap:wrap;gap:18px}
   </div>
 </section>
 
+<section class="levels pad" aria-labelledby="levels-h">
+  <div class="wrap">
+    <h2 id="levels-h" class="mono">Every day you practice earns a note.</h2>
+    <p class="sub">The longer you play, the bigger the note. Ten minutes before school still counts.</p>
+    <div class="notes">
+      <div><svg viewBox="0 0 44 60" aria-hidden="true"><ellipse cx="17" cy="47" rx="10" ry="7" transform="rotate(-22 17 47)" fill="#0F4C5C" stroke="#0F4C5C" stroke-width="0"/><rect x="24" y="6" width="4" height="41" rx="2" fill="#0F4C5C"/><path d="M26 6 c2 7 14 9 10 22 c-1-7-6-9-10-10z" fill="#0F4C5C"/><path d="M26 17 c2 7 14 9 10 22 c-1-7-6-9-10-10z" fill="#0F4C5C"/></svg><b>Sixteenth</b><span>under 10 min</span></div>
+      <div><svg viewBox="0 0 44 60" aria-hidden="true"><ellipse cx="17" cy="47" rx="10" ry="7" transform="rotate(-22 17 47)" fill="#0F4C5C" stroke="#0F4C5C" stroke-width="0"/><rect x="24" y="6" width="4" height="41" rx="2" fill="#0F4C5C"/><path d="M26 6 c2 7 14 9 10 22 c-1-7-6-9-10-10z" fill="#0F4C5C"/></svg><b>Eighth</b><span>10+ min</span></div>
+      <div><svg viewBox="0 0 44 60" aria-hidden="true"><ellipse cx="17" cy="47" rx="10" ry="7" transform="rotate(-22 17 47)" fill="#0F4C5C" stroke="#0F4C5C" stroke-width="0"/><rect x="24" y="6" width="4" height="41" rx="2" fill="#0F4C5C"/></svg><b>Quarter</b><span>20+ min</span></div>
+      <div><svg viewBox="0 0 44 60" aria-hidden="true"><ellipse cx="17" cy="47" rx="10" ry="7" transform="rotate(-22 17 47)" fill="none" stroke="#0F4C5C" stroke-width="4"/><rect x="24" y="6" width="4" height="41" rx="2" fill="#0F4C5C"/></svg><b>Half</b><span>40+ min</span></div>
+      <div><svg viewBox="0 0 44 60" aria-hidden="true"><ellipse cx="22" cy="38" rx="13" ry="9" fill="none" stroke="#0F4C5C" stroke-width="5"/></svg><b>Whole</b><span>75+ min</span></div>
+    </div>
+    <div class="cta"><a class="btn amber" href="#join">Join the waitlist</a><p>No spam. One email when your spot opens.</p></div>
+  </div>
+</section>
+
 <section id="how" class="light pad">
   <div class="wrap">
     <h2 class="mono">Press record, press play.</h2>
@@ -153,14 +179,6 @@ footer span:last-child{display:flex;flex-wrap:wrap;gap:18px}
       <div class="feat"><i style="background:var(--red)"></i><div><h3>Clubs and challenges</h3><p>Practice with a group, start a 30 day challenge, climb the leaderboard.</p></div></div>
       <div class="feat"><i style="background:var(--plum)"></i><div><h3>Tools built in</h3><p>Tuner, metronome and an instrument care log. Free.</p></div></div>
     </div>
-    <div class="notes">
-      <div><b>Sixteenth</b>under 10 minutes</div>
-      <div><b>Eighth</b>10 minutes or more</div>
-      <div><b>Quarter</b>20 minutes or more</div>
-      <div><b>Half</b>40 minutes or more</div>
-      <div><b>Whole</b>75 minutes or more</div>
-    </div>
-    <p style="margin:14px 0 0;color:#3d3a35">Every day you practice earns a note. Ten minutes before school counts.</p>
   </div>
 </section>
 
@@ -170,7 +188,7 @@ footer span:last-child{display:flex;flex-wrap:wrap;gap:18px}
       <h2 class="mono">Hear it before you join.</h2>
       <p>The demo is the real app with sample musicians. No account, and nothing you do there is shared.</p>
     </div>
-    <a class="btn teal" href="/shedly-web/?preview=1">Open the demo</a>
+    <div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn teal" href="#join">Join the waitlist</a><a class="btn teal" style="background:#fff;color:var(--teal);box-shadow:0 4px 0 #c9bfae" href="/shedly-web/?preview=1">Open the demo</a></div>
   </div>
 </section>
 
