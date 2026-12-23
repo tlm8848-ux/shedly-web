@@ -62,7 +62,12 @@ input[type=email]:focus,input[type=text]:focus{border-color:var(--teal)}
 .check a,footer a{color:var(--teal)}
 .check{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:15px;color:var(--muted);line-height:1.4}
 .check input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--orange);flex:none}
-.msg{min-height:1.4em;margin-top:10px;font-size:15px}
+.msg{min-height:1.4em;margin:10px 0 6px;font-size:15px}
+.trydemo{margin:14px 0 0;font-size:16px;color:var(--muted);font-weight:700}
+.shot{display:none;margin:28px auto 0;max-width:300px;text-align:center}
+.shot img{width:100%;border-radius:28px;border:1px solid var(--line);box-shadow:0 16px 40px rgba(19,42,48,.14)}
+.shot figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+@media (max-width:640px){.shot{display:block}}
 .err{color:#B3261E}
 .done{background:#fff;border:1px solid var(--line);color:var(--text);border-radius:18px;padding:22px 22px 18px;max-width:520px}
 .done h2{font-size:22px;margin:0 0 6px}
@@ -133,11 +138,8 @@ footer span:last-child{display:flex;flex-wrap:wrap;gap:18px}
     <p class="what">A practice log for musicians that your friends cheer on.</p>
     <p class="lede">Shedly logs each session you play and shares it with your friends. They cheer you on, you cheer them on, and the weeks stack up like a shelf of mixtapes.</p>
     <form id="join" novalidate>
-      <div class="row">
-        <label class="sr" for="email">Email</label>
-        <input id="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" maxlength="254" required>
-        <button id="go" class="btn teal" type="submit">Join the waitlist</button>
-      </div>
+      <label class="sr" for="email">Email</label>
+      <input id="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" maxlength="254" required>
       <div class="more">
         <label class="sr" for="instrument">Your instrument (optional)</label>
         <input id="instrument" type="text" placeholder="Your instrument (optional)" maxlength="40" autocomplete="off">
@@ -147,12 +149,15 @@ footer span:last-child{display:flex;flex-wrap:wrap;gap:18px}
         <label for="age">I'm 13 or older, and Shedly can email me about the app. See the <a href="/privacy">Privacy Policy</a>. You can leave the list any time by emailing us.</label>
       </div>
       <div id="msg" class="msg" role="status" aria-live="polite"></div>
+      <button id="go" class="btn teal" type="submit" style="width:100%">Join the waitlist</button>
     </form>
+    <p class="trydemo">Not sure yet? <a href="/?preview=1">Try the demo</a>, no account needed.</p>
     <div id="done" class="done" tabindex="-1" role="status" hidden>
       <h2 class="marker">You're on the tape!</h2>
       <p style="margin:0">We'll email you when your spot opens. Until then, keep practicing.</p>
     </div>
     <p class="count" id="count"></p>
+    <figure class="shot"><img src="/waitlist/app-home.jpg" alt="The Shedly Home screen: your week at the top, then friends' practice with photos" width="390" height="844" loading="lazy"><figcaption>The real app, shown with sample musicians.</figcaption></figure>
   </div>
 
   <div class="tape-area" aria-hidden="true">
@@ -178,7 +183,7 @@ footer span:last-child{display:flex;flex-wrap:wrap;gap:18px}
 <section class="levels pad" aria-labelledby="levels-h">
   <div class="wrap">
     <h2 id="levels-h" class="mono">Every day you practice earns a note.</h2>
-    <p class="sub">The longer you play, the bigger the note. Ten minutes before school still counts.</p>
+    <p class="sub">The longer you play, the bigger the note. Ten minutes before bed still counts.</p>
     <div class="notes">
       <div><svg viewBox="0 0 44 60" aria-hidden="true"><ellipse cx="17" cy="47" rx="10" ry="7" transform="rotate(-22 17 47)" fill="#0F4C5C" stroke="#0F4C5C" stroke-width="0"/><rect x="24" y="6" width="4" height="41" rx="2" fill="#0F4C5C"/><path d="M26 6 c2 7 14 9 10 22 c-1-7-6-9-10-10z" fill="#0F4C5C"/><path d="M26 17 c2 7 14 9 10 22 c-1-7-6-9-10-10z" fill="#0F4C5C"/></svg><b>Sixteenth</b><span>under 10 min</span></div>
       <div><svg viewBox="0 0 44 60" aria-hidden="true"><ellipse cx="17" cy="47" rx="10" ry="7" transform="rotate(-22 17 47)" fill="#0F4C5C" stroke="#0F4C5C" stroke-width="0"/><rect x="24" y="6" width="4" height="41" rx="2" fill="#0F4C5C"/><path d="M26 6 c2 7 14 9 10 22 c-1-7-6-9-10-10z" fill="#0F4C5C"/></svg><b>Eighth</b><span>10+ min</span></div>
@@ -205,10 +210,10 @@ footer span:last-child{display:flex;flex-wrap:wrap;gap:18px}
 <section class="demo pad">
   <div class="wrap">
     <div style="flex:1 1 420px">
-      <h2 class="mono">Hear it before you join.</h2>
+      <h2 class="mono">Try it before you join.</h2>
       <p>The demo is the real app with sample musicians. No account, and nothing you do there is shared.</p>
     </div>
-    <div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn teal" href="#join">Join the waitlist</a><a class="btn teal" style="background:#fff;color:var(--teal);box-shadow:0 4px 0 #c9bfae" href="/?preview=1">Open the demo</a></div>
+    <div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn teal" style="background:#fff;color:var(--teal);box-shadow:0 4px 0 #c9bfae" href="/?preview=1">Open the demo</a><a class="btn teal" href="#join">Join the waitlist</a></div>
   </div>
 </section>
 
