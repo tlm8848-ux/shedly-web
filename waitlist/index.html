@@ -5,18 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Shedly · A practice log for musicians that your friends cheer on</title>
 <meta name="description" content="Shedly is a practice log for musicians that your friends cheer on. Every day you practice earns a note. Join the waitlist.">
-<meta name="theme-color" content="#0F4C5C">
+<meta name="theme-color" content="#F6F6F3">
 <link rel="icon" href="/favicon.ico">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--teal:#0F4C5C;--deep:#0a3742;--orange:#E36414;--amber:#FB8B24;--red:#9A031E;--plum:#5F0F40;--paper:#f4f1ea;--ink:#1b1b1b;--soft:#d6e7ea}
+:root{--bg:#F6F6F3;--text:#132A30;--muted:#4F6166;--line:#E4E3DE;--teal:#0F4C5C;--deep:#0a3742;--orange:#E36414;--amber:#FB8B24;--red:#9A031E;--plum:#5F0F40;--paper:#f4f1ea;--ink:#1b1b1b;--soft:#d6e7ea}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;background:var(--teal);color:#fff;font:500 17px/1.55 Nunito,Arial,sans-serif;overflow-x:clip}
-a{color:var(--amber)}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+html,body{margin:0;background:var(--bg);color:var(--text);font:500 17px/1.55 Nunito,Arial,sans-serif;overflow-x:clip}
+a{color:var(--teal)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.levels :focus-visible{outline-color:#fff}
 .light :focus-visible{outline-color:var(--teal)}
 .pad{padding-left:max(5vw,16px,env(safe-area-inset-left));padding-right:max(5vw,16px,env(safe-area-inset-right))}
 .wrap{max-width:1152px;margin:0 auto}
@@ -24,10 +25,10 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #fff;
 .mono{font-family:Nunito,Arial,sans-serif;font-weight:900;letter-spacing:-0.02em}
 .marker{font-family:Nunito,Arial,sans-serif;font-weight:800}
 nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;padding-top:max(20px,env(safe-area-inset-top));padding-bottom:20px}
-nav .logo{display:flex;align-items:center;gap:10px;font-size:28px;color:var(--amber);text-decoration:none;letter-spacing:-0.03em}
+nav .logo{display:flex;align-items:center;gap:10px;font-size:28px;color:var(--text);text-decoration:none;letter-spacing:-0.03em}
 nav .logo svg{width:38px;height:38px;flex:none}
 nav .links{display:flex;flex-wrap:wrap;gap:20px;align-items:center;font-weight:700}
-nav .links a{color:#fff;text-decoration:none}
+nav .links a{color:var(--text);text-decoration:none}
 nav .btn{white-space:nowrap}
 .btn{display:inline-block;font:inherit;font-weight:800;border:0;border-radius:14px;padding:14px 22px;cursor:pointer;text-decoration:none;text-align:center;transition:transform .08s,box-shadow .08s}
 .btn:active{transform:translateY(4px);box-shadow:none!important}
@@ -36,22 +37,23 @@ nav .btn{white-space:nowrap}
 .btn.teal{background:var(--teal);color:#fff;box-shadow:0 4px 0 var(--deep)}
 .hero{display:flex;flex-wrap:wrap;gap:56px;align-items:center;padding-top:clamp(24px,5vw,64px);padding-bottom:clamp(56px,7vw,96px)}
 .hero>div{flex:1 1 400px}
-h1{font-size:clamp(30px,4.4vw,54px);line-height:1.1;margin:0 0 20px}
-.what{font-size:clamp(20px,2.2vw,24px);line-height:1.3;font-weight:800;color:var(--amber);margin:-4px 0 14px;max-width:520px}
-.lede{font-size:19px;color:var(--soft);margin:0 0 26px;max-width:520px}
+h1{font-size:clamp(30px,4.4vw,54px);line-height:1.08;letter-spacing:-0.02em;margin:0 0 20px}
+.what{font-size:clamp(20px,2.2vw,24px);line-height:1.3;font-weight:800;color:var(--teal);margin:-4px 0 14px;max-width:520px}
+.lede{font-size:19px;color:var(--muted);margin:0 0 26px;max-width:520px}
 form{max-width:520px}
 .row{display:flex;flex-wrap:wrap;gap:10px}
 .row input{flex:1 1 220px}.row button{flex:1 0 160px}
-input[type=email],input[type=text]{font:inherit;font-size:17px;padding:14px 16px;border:2px solid transparent;border-radius:14px;color:var(--ink);background:#fff;width:100%}
+input[type=email],input[type=text]{font:inherit;font-size:17px;padding:14px 16px;border:1.5px solid #CFCEC7;border-radius:14px;color:var(--text);background:#fff;width:100%}
+input[type=email]:focus,input[type=text]:focus{border-color:var(--teal)}
 .more{margin-top:10px}
-.check a,footer a{color:#FFA85C}
-.check{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:15px;color:var(--soft);line-height:1.4}
+.check a,footer a{color:var(--teal)}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:15px;color:var(--muted);line-height:1.4}
 .check input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--orange);flex:none}
 .msg{min-height:1.4em;margin-top:10px;font-size:15px}
-.err{color:#ffb3a1}
-.done{background:var(--paper);color:var(--ink);border-radius:18px;padding:22px 22px 18px;max-width:520px}
+.err{color:#B3261E}
+.done{background:#fff;border:1px solid var(--line);color:var(--text);border-radius:18px;padding:22px 22px 18px;max-width:520px}
 .done h2{font-size:22px;margin:0 0 6px}
-.count{color:var(--soft);font-size:15px;margin-top:12px}
+.count{color:var(--muted);font-size:15px;margin-top:12px}
 .tape-area{display:flex;justify-content:center}
 .tape-box{width:100%;max-width:540px;transform:rotate(-3deg)}
 .cassette{background:#0a3843;border-radius:22px;padding:20px;box-shadow:0 26px 0 -10px var(--deep)}
@@ -71,15 +73,15 @@ input[type=email],input[type=text]{font:inherit;font-size:17px;padding:14px 16px
 .track .t{flex:1 1 auto}
 .track .m{color:#5a4a36;flex:none;font-size:15px}
 .note{font-size:13px;color:#5a4a36;margin-top:8px}
-.light{background:var(--paper);color:var(--ink);padding-top:clamp(48px,6vw,88px);padding-bottom:clamp(48px,6vw,88px)}
+.light{background:#fff;color:var(--text);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-top:clamp(48px,6vw,88px);padding-bottom:clamp(48px,6vw,88px)}
 .light h2{font-size:clamp(24px,3vw,36px);line-height:1.15;margin:0 0 32px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:22px}
-.feat{background:#fff;border:2px solid #e2dbcb;border-radius:18px;overflow:hidden;box-shadow:0 4px 0 #e2dbcb}
-.feat i{display:block;height:12px}
+.feat{background:var(--bg);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.feat i{display:block;height:6px}
 .feat div{padding:18px 20px 22px}
 .feat h3{font-size:20px;margin:0 0 6px}
-.feat p{margin:0;color:#3d3a35}
-.levels{background:var(--deep);padding-top:clamp(40px,5vw,64px);padding-bottom:clamp(44px,5vw,72px)}
+.feat p{margin:0;color:var(--muted)}
+.levels{background:var(--deep);color:#fff;padding-top:clamp(40px,5vw,64px);padding-bottom:clamp(44px,5vw,72px)}
 .levels h2{font-size:clamp(24px,3vw,36px);line-height:1.15;margin:0 0 8px}
 .levels .sub{color:var(--soft);margin:0 0 24px;max-width:560px}
 .notes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
@@ -90,11 +92,11 @@ input[type=email],input[type=text]{font:inherit;font-size:17px;padding:14px 16px
 .levels .cta{margin-top:30px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 .levels .cta p{margin:0;color:var(--soft);font-size:15px}
 @media (max-width:640px){.notes{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.notes div{flex:0 0 calc((100% - 20px)/3);padding:12px 6px}.notes b{font-size:16px}.notes span{font-size:13px}.notes svg{width:38px;height:50px}.tape-area{display:none}.hero{padding-bottom:40px}nav .links .hide-sm{display:none}nav{flex-wrap:nowrap}nav .links{flex-wrap:nowrap;gap:14px}nav .logo{font-size:24px}nav .logo svg{width:32px;height:32px}nav .btn{padding:10px 14px!important;font-size:15px}}
-.demo{background:var(--orange);padding-top:clamp(44px,6vw,76px);padding-bottom:clamp(44px,6vw,76px)}
+.demo{background:var(--orange);color:#fff;padding-top:clamp(44px,6vw,76px);padding-bottom:clamp(44px,6vw,76px)}
 .demo .wrap{display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:space-between}
 .demo h2{font-size:clamp(22px,2.8vw,32px);line-height:1.15;margin:0 0 8px}
 .demo p{margin:0;font-size:19px;font-weight:700}
-footer{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;padding-top:26px;padding-bottom:max(26px,env(safe-area-inset-bottom));font-size:15px;color:var(--soft)}
+footer{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;padding-top:26px;padding-bottom:max(26px,env(safe-area-inset-bottom));font-size:15px;color:var(--muted)}
 footer span:last-child{display:flex;flex-wrap:wrap;gap:18px}
 .sr{position:absolute;left:-9999px}
 </style>
@@ -105,7 +107,7 @@ footer span:last-child{display:flex;flex-wrap:wrap;gap:18px}
   <div class="links">
     <a class="hide-sm" href="#how">How it works</a>
     <a href="/?preview=1">Demo</a>
-    <a class="btn amber" href="#join" style="padding:11px 18px">Join the waitlist</a>
+    <a class="btn teal" href="#join" style="padding:11px 18px">Join the waitlist</a>
   </div>
 </nav>
 
@@ -118,7 +120,7 @@ footer span:last-child{display:flex;flex-wrap:wrap;gap:18px}
       <div class="row">
         <label class="sr" for="email">Email</label>
         <input id="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" maxlength="254" required>
-        <button id="go" class="btn orange" type="submit">Join the waitlist</button>
+        <button id="go" class="btn teal" type="submit">Join the waitlist</button>
       </div>
       <div class="more">
         <label class="sr" for="instrument">Your instrument (optional)</label>
