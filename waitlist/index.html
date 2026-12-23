@@ -157,7 +157,7 @@ footer span:last-child{display:flex;flex-wrap:wrap;gap:18px}
       <p style="margin:0">We'll email you when your spot opens. Until then, keep practicing.</p>
     </div>
     <p class="count" id="count"></p>
-    <figure class="shot"><img src="/waitlist/app-home.jpg" alt="The Shedly Home screen: your week at the top, then friends' practice with photos" width="390" height="844" loading="lazy"><figcaption>The real app, shown with sample musicians.</figcaption></figure>
+    <figure class="shot"><img src="/waitlist/app-home.jpg" alt="The Shedly Home screen: your week at the top, who is practicing now, then a friend's practice" width="390" height="844" loading="lazy"><figcaption>The real app, shown with sample musicians.</figcaption></figure>
   </div>
 
   <div class="tape-area" aria-hidden="true">
@@ -263,7 +263,8 @@ footer span:last-child{display:flex;flex-wrap:wrap;gap:18px}
     msg.className = 'msg';
     msg.textContent = 'One moment…';
     try {
-      const r = await call('join_waitlist', { p_email: email, p_instrument: $('instrument').value.trim() || null, p_over_13: true, p_source: source });
+      const r = await call('join_waitlist', { p_email: email, p_instrument: $('instrument').value.trim() || null, p_over_13: true, p_source: source })
+        .catch(() => { throw new Error("Couldn't reach Shedly. Check your connection and try again."); });
       if (!r.ok) {
         let m = 'Something went wrong. Please try again.';
         try { const j = await r.json(); if (j && j.message) m = j.message; } catch {}
@@ -275,7 +276,7 @@ footer span:last-child{display:flex;flex-wrap:wrap;gap:18px}
       showCount();
     } catch (err) {
       msg.className = 'msg err';
-      msg.textContent = err.message || "Couldn't reach Shedly. Check your connection and try again.";
+      msg.textContent = err.message || 'Something went wrong. Please try again.';
       $('go').disabled = false;
     }
   });
