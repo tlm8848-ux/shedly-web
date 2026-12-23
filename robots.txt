@@ -1,3 +1,4 @@
 User-agent: *
-Disallow: /
-Allow: /waitlist/
+Disallow: /_expo/
+
+Sitemap: https://shedlymusic.com/sitemap.xml
