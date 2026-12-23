@@ -23,15 +23,18 @@
         flex: 1;
       }
     </style>
-  <meta name="theme-color" content="#0F4C5C">
+  <meta name="theme-color" content="#F6F6F3">
 <meta name="description" content="Log your music practice, keep your streak going and cheer your friends on. Tuner and metronome built in.">
 <link rel="icon" href="/favicon.ico"/><link rel="manifest" href="/manifest.json"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Shedly"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><style>/* Paper colour behind the app; the staves are drawn by the app across the whole window */
-html,body{background-color:#0F4C5C;}
+html,body{background-color:#F6F6F3;}
+/* Buttons and tabs: no text selection or iPhone copy menu on a long press (Hold to finish) */
+[role="button"],[role="tab"],[role="switch"],button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;}
 /* Keyboard users: a clear ring around the button or box you're on (never shows for taps on buttons) */
 :focus-visible{outline:3px solid var(--focus-ring,#FFFFFF) !important;outline-offset:2px;}
 /* No visible scroll bars on computers (scrolling with the wheel, trackpad or keys still works) */
 *{scrollbar-width:none;-ms-overflow-style:none;}
 *::-webkit-scrollbar{display:none;width:0;height:0;}</style>
+<script>/* Paint the saved look before the app loads, so there's no flash of the wrong color */try{var t=localStorage.getItem('shedly-theme');var dk=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);var c=t==='tape'?'#0F4C5C':dk?'#0D0F10':'#F6F6F3';document.documentElement.style.backgroundColor=c;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',c);}catch(e){}</script>
 <!-- seo --><link rel="canonical" href="https://shedlymusic.com/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Shedly">
 <meta property="og:title" content="Shedly · Practice music with your friends"><meta property="og:description" content="Log your music practice, keep your streak going and cheer your friends on. Tuner and metronome built in.">
@@ -45,6 +48,6 @@ html,body{background-color:#0F4C5C;}
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="/_expo/static/js/web/index-953a2c7d1587e3ae6e93f8b58397c183.js" defer></script>
+  <script src="/_expo/static/js/web/index-75239b77178862075978dd525e893ce4.js" defer></script>
 </body>
 </html>
